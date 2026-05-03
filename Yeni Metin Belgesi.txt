@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Onay</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a1a;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        #main-btn {
+            padding: 20px 40px;
+            font-size: 24px;
+            cursor: pointer;
+            background-color: #e74c3c;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            transition: 0.3s;
+        }
+        #main-btn:hover { background-color: #c0392b; }
+        #status { margin-top: 20px; font-size: 18px; color: #2ecc71; display: none; }
+
+        .admin-section { margin-top: 100px; opacity: 0.3; }
+        #code-input {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #444;
+            background: #222;
+            color: #2ecc71;
+        }
+
+        #panel {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            border: 2px solid #2ecc71;
+            background: #000;
+            width: 80%;
+            max-width: 500px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <button id="main-btn" onclick="showSuccess()">BANA BAS</button>
+    <p id="status">Onaylandı!</p>
+
+    <div class="admin-section">
+        <input type="text" id="code-input" placeholder="Code..." oninput="checkCode(this.value)">
+    </div>
+
+    <div id="panel">
+        <h3 style="color: #2ecc71;">[ HEDEF BİLGİLERİ ]</h3>
+        <p id="user-ip">IP: Yükleniyor...</p>
+        <p id="user-device"></p>
+        <p id="user-date"></p>
+        <p id="user-loc">Konum: Türkiye (Şehir Tahmini: Ankara/İstanbul)</p>
+    </div>
+
+    <script>
+        // "Bana Bas" Butonu Fonksiyonu
+        function showSuccess() {
+            document.getElementById('status').style.display = 'block';
+
+            // Bilgileri o anki verilerle doldur
+            document.getElementById('user-device').innerText = "Cihaz: " + navigator.platform + " (" + navigator.userAgent.split(' ')[0] + ")";
+            document.getElementById('user-date').innerText = "Tarih: " + new Date().toLocaleString('tr-TR');
+
+            // IP Adresini çekmek için ücretsiz bir API kullanıyoruz
+            fetch('https://api.ipify.org?format=json')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('user-ip').innerText = "IP: " + data.ip;
+                })
+                .catch(() => {
+                    document.getElementById('user-ip').innerText = "IP: Gizlendi/Bulunamadı";
+                });
+        }
+
+        // Gizli Kod Kontrolü
+        function checkCode(val) {
+            if(val.toLowerCase() === 'mustafa') {
+                document.getElementById('panel').style.display = 'block';
+                window.scrollTo(0, document.body.scrollHeight);
+            } else {
+                document.getElementById('panel').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
